@@ -1,0 +1,17 @@
+[target]
+environment = "{{.Runtime}}"
+
+[dependencies]
+
+[scripts]
+{{- if eq .Runtime "seal"}}
+today = "seal aoc/cli.luau today"
+day = "seal aoc/cli.luau day"
+create = "seal aoc/cli.luau create"
+submit = "seal aoc/cli.luau submit"
+{{- else}}
+today = "zune run aoc/cli.luau today"
+day = "zune run aoc/cli.luau day"
+create = "zune run aoc/cli.luau create"
+submit = "zune run aoc/cli.luau submit"
+{{- end}}

@@ -1,0 +1,56 @@
+{
+	"languages": {
+		"Luau": {
+			"tab_size": 4,
+			"hard_tabs": true
+		}
+	},
+	"lsp": {
+		"luau-lsp": {
+			"settings": {
+{{- if eq .Runtime "seal"}}
+				"definitions": {
+					"@seal": "./.seal/typedefs/globals.d.luau"
+				},
+				"documentation": ["./.seal/typedefs/docs.json"],
+				"fflags": {
+					"enable_new_solver": true,
+					"enable_by_default": true
+				},
+{{- end}}
+				"ext": {
+					"roblox": {
+						"enabled": false
+					}
+				},
+				"luau-lsp": {
+					"platform": {
+						"type": "standard"
+					},
+					"sourcemap": {
+						"enabled": false,
+						"autogenerate": false
+					},
+					"completion": {
+						"imports": {
+							"useConst": true
+						}
+					}
+				}
+			}
+		}
+	}{{if .Selene}},
+	"file_scan_exclusions": [
+		"**/.git",
+		"**/.svn",
+		"**/.hg",
+		"**/.jj",
+		"**/CVS",
+		"**/.DS_Store",
+		"**/Thumbs.db",
+		"**/.classpath",
+		"**/.settings",
+		"{{.Runtime}}.yml",
+		"selene.toml"
+	]{{end}}
+}

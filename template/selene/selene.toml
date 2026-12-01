@@ -1,0 +1,4 @@
+std = "{{.Runtime}}"
+{{- if eq .Runtime "seal"}}
+exclude = [".seal/*"]
+{{- end}}

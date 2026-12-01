@@ -1,0 +1,7 @@
+.env
+day-*/input.txt
+
+packages/
+.ember-patch/
+
+ember.lock
