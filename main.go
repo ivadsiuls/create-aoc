@@ -27,7 +27,9 @@ type Options struct {
 	Session string
 	Editors []string
 	Selene  bool
+	Minimal bool
 	Git     bool
+	Hidden  []string
 }
 
 func main() {
@@ -36,6 +38,7 @@ func main() {
 		Runtime: "zune",
 		Editors: []string{"zed", "editorconfig"},
 		Selene:  true,
+		Minimal: true,
 		Git:     true,
 	}
 	year := strconv.Itoa(currentYear)
@@ -100,6 +103,10 @@ func main() {
 				Description("Adds selene.toml, a std for the runtime, and Selene to rokit.toml").
 				Value(&options.Selene),
 			huh.NewConfirm().
+				Title("Hide config files?").
+				Description("Hides .env, aoc, rokit.toml, editor folders and other config in Zed and VS Code").
+				Value(&options.Minimal),
+			huh.NewConfirm().
 				Title("Initialize a git repository?").
 				Value(&options.Git),
 		),
@@ -121,6 +128,19 @@ func main() {
 		fail(err)
 	}
 	options.Name = filepath.Base(dir)
+
+	if options.Selene {
+		options.Hidden = append(options.Hidden, "selene.toml", options.Runtime+".yml")
+	}
+	if options.Minimal {
+		options.Hidden = append(options.Hidden, ".env", ".gitignore", ".luaurc", "aoc", "ember.toml", "ember.lock", "rokit.toml", "README.md")
+		if options.Runtime == "seal" {
+			options.Hidden = append(options.Hidden, ".seal")
+		}
+		for _, editor := range options.Editors {
+			options.Hidden = append(options.Hidden, "."+editor)
+		}
+	}
 
 	layers := []string{"base", "aoc", options.Runtime, "ember"}
 	layers = append(layers, options.Editors...)

@@ -45,6 +45,7 @@ Enter
 
 Sleep 1s Enter
 Sleep 1s Enter
+Sleep 1s Enter
 
 Wait+Screen /Created/
 Sleep 1500ms

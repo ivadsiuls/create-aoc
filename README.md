@@ -23,6 +23,7 @@
 - Ember scripts: `today`, `day`, `create` and `submit`
 - [Selene](https://github.com/Kampfkarren/selene)
 - [Zed](https://zed.dev), [VS Code](https://code.visualstudio.com) and [EditorConfig](https://editorconfig.org) settings
+- An option to hide config files in Zed and VS Code, so you only see your days
 - A git repository
 
 <h2>Getting started</h2>

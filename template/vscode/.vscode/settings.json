@@ -35,10 +35,11 @@
 	},
 	"luau-lsp.types.documentationFiles": ["./.seal/typedefs/docs.json"],
 	"luau-lsp.fflags.enableNewSolver": true,
-	"luau-lsp.fflags.enableByDefault": true{{end}}{{if .Selene}},
+	"luau-lsp.fflags.enableByDefault": true{{end}}{{if .Hidden}},
 
 	"files.exclude": {
-		"{{.Runtime}}.yml": true,
-		"selene.toml": true
+{{- range $index, $path := .Hidden}}{{if $index}},{{end}}
+		"{{$path}}": true
+{{- end}}
 	}{{end}}
 }

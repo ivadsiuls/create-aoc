@@ -39,7 +39,7 @@
 				}
 			}
 		}
-	}{{if .Selene}},
+	}{{if .Hidden}},
 	"file_scan_exclusions": [
 		"**/.git",
 		"**/.svn",
@@ -49,8 +49,9 @@
 		"**/.DS_Store",
 		"**/Thumbs.db",
 		"**/.classpath",
-		"**/.settings",
-		"{{.Runtime}}.yml",
-		"selene.toml"
+		"**/.settings"
+{{- range .Hidden}},
+		"{{.}}"
+{{- end}}
 	]{{end}}
 }
