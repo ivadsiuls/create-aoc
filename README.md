@@ -62,7 +62,16 @@ day.answer(1, part1())
 day.answer(2, part2())
 ```
 
-`day.answer` prints each answer. Under `embr run submit` it also sends them. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
+`embr run day 3` prints each answer with how long it took:
+
+```
+Day 3
+  Part 1  289762200               831.9 μs
+  Part 2  67156852                0.6 μs
+  Total                           832.5 μs
+```
+
+Part 1's time starts once `aoc.day` has loaded the input, so parsing counts toward it. Part 2's starts after part 1's answer. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
 
 <h2>Development</h2>
 

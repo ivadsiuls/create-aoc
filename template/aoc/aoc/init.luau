@@ -54,7 +54,7 @@ function aoc.input(day: number)
 	return (string.gsub(runtime.read(path), "\n$", ""))
 end
 
-function aoc.submit(day: number, part: number, answer: any)
+local function send(day: number, part: number, answer: any)
 	local value = tostring(answer)
 	local path = `{aoc.folder(day)}/answers.txt`
 	local history = if runtime.exists(path) then runtime.read(path) else ""
@@ -65,15 +65,12 @@ function aoc.submit(day: number, part: number, answer: any)
 		end
 		if verdict == "right" then
 			if previous == value then
-				print(`Part {part} is already solved with {value}`)
-			else
-				print(`Part {part} was solved with {previous}, so {value} wasn't sent`)
+				return `Already solved with {value}`
 			end
-			return
+			return `Already solved with {previous}, so {value} wasn't sent`
 		elseif previous == value then
 			local reason = if verdict == "wrong" then "" else ` (too {verdict})`
-			print(`{value} was already wrong{reason}, so it wasn't sent`)
-			return
+			return `{value} was already wrong{reason}, so it wasn't sent`
 		end
 	end
 
@@ -100,22 +97,49 @@ function aoc.submit(day: number, part: number, answer: any)
 		runtime.write(path, `{history}{part}\t{verdict}\t{value}\n`)
 	end
 
-	print(message)
+	return message
+end
+
+function aoc.submit(day: number, part: number, answer: any)
+	print(send(day, part, answer))
+end
+
+local function duration(seconds: number)
+	if seconds < 0.001 then
+		return string.format("%.1f μs", seconds * 1_000_000)
+	elseif seconds < 1 then
+		return string.format("%.2f ms", seconds * 1_000)
+	end
+	return string.format("%.2f s", seconds)
+end
+
+local function row(label: string, value: string, seconds: number)
+	print(string.format("  %-8s%-24s\27[2m%s\27[0m", label, value, duration(seconds)))
 end
 
 function aoc.day(day: number)
 	local submitting = table.find(runtime.args, "--submit") ~= nil
+	local input = aoc.input(day)
+	local total = 0
+
+	print(`\27[1mDay {day}\27[0m`)
+	local started = os.clock()
+
 	return {
-		input = aoc.input(day),
+		input = input,
 		answer = function(part: number, value: any)
-			if value == nil then
-				print(`Part {part}: no answer yet`)
-				return
+			local elapsed = os.clock() - started
+			total += elapsed
+
+			row(`Part {part}`, if value == nil then "no answer yet" else tostring(value), elapsed)
+			if submitting and value ~= nil then
+				print(`          {send(day, part, value)}`)
 			end
-			print(`Part {part}: {value}`)
-			if submitting then
-				aoc.submit(day, part, value)
+			if part == 2 then
+				row("Total", "", total)
 			end
+
+			started = os.clock()
 		end,
 	}
 end
