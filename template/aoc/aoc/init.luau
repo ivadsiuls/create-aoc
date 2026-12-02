@@ -282,7 +282,6 @@ function aoc.day(day: number)
 	local countAt = table.find(args, "--count")
 	local count = if countAt then tonumber(args[countAt + 1]) :: number elseif average then 10_000 else 1
 	local input = aoc.input(day)
-	local setup = 0
 	local total = 0
 	local runs: { Run } = {}
 
@@ -291,13 +290,22 @@ function aoc.day(day: number)
 	else
 		print(`\27[1mDay {day}{RESET}`)
 	end
-	local started = os.clock()
+
+	-- What timing costs by itself: two clock reads around a call that does nothing.
+	-- Every run below has this taken off, so only the part function's own code is timed
+	local function nothing() end
+	local samples = table.create(1_000, 0)
+	for index = 1, 1_000 do
+		local before = os.clock()
+		nothing()
+		samples[index] = os.clock() - before
+	end
+	table.sort(samples)
+	local overhead = samples[500]
 
 	return {
 		input = input,
 		answer = function(part: number, solve: () -> any)
-			setup += os.clock() - started
-
 			local value = nil
 			local times = table.create(count, 0)
 			local unstable = false
@@ -308,7 +316,7 @@ function aoc.day(day: number)
 				local before = os.clock()
 				local result = solve()
 				local after = os.clock()
-				times[index] = after - before
+				times[index] = math.max(0, after - before - overhead)
 
 				if index == 1 then
 					value = result
@@ -350,8 +358,7 @@ function aoc.day(day: number)
 			end
 
 			if part == 2 then
-				row("Setup", "", setup)
-				row("Total", "", total + setup)
+				row("Total", "", total)
 
 				if average and #runs > 0 then
 					print()
@@ -361,8 +368,6 @@ function aoc.day(day: number)
 					compare(runs)
 				end
 			end
-
-			started = os.clock()
 		end,
 	}
 end

@@ -68,11 +68,10 @@ day.answer(2, part2)
 Day 3
   Part 1  289762200               831.90 μs
   Part 2  67156852                612 ns
-  Setup                           2.10 μs
-  Total                           834.61 μs
+  Total                           832.51 μs
 ```
 
-`day.answer` takes the part's function, not its result: `day.answer(1, part1)`, not `part1()`. Each part's time covers only that function. Code outside `part1` and `part2`, like parsing at the top of the file, shows up as Setup. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
+`day.answer` takes the part's function, not its result: `day.answer(1, part1)`, not `part1()`. Only the code inside the part functions is timed, minus the cost of reading the clock, so none of the harness is counted. Code outside `part1` and `part2`, like parsing at the top of the file, isn't timed, so put it inside the parts to count it. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
 
 <h2>Benchmarking</h2>
 

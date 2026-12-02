@@ -41,4 +41,4 @@ end
 day.answer(1, part1)
 ```
 
-`aoc.day(n)` downloads the input to `day-NN/input.txt` once and reads it from disk after that. `day.answer(part, solve)` calls `solve`, then prints the answer and how long the call took. Code outside the part functions, like parsing at the top of the file, is timed as Setup. Pass the function itself, `day.answer(1, part1)`, not `part1()`. Under `embr run submit` it also sends the answer. Every verdict is saved to `day-NN/answers.txt`, so an answer that was already right or wrong never gets sent twice.
+`aoc.day(n)` downloads the input to `day-NN/input.txt` once and reads it from disk after that. `day.answer(part, solve)` calls `solve`, then prints the answer and how long the call took. Only code inside the part functions is timed, so put parsing inside them to count it. Pass the function itself, `day.answer(1, part1)`, not `part1()`. Under `embr run submit` it also sends the answer. Every verdict is saved to `day-NN/answers.txt`, so an answer that was already right or wrong never gets sent twice.
