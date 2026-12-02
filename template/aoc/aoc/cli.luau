@@ -7,7 +7,28 @@ local function fail(message: string): never
 end
 
 local command = runtime.args[1]
-local day = tonumber(runtime.args[2])
+local day: number? = nil
+local count: number? = nil
+local average = false
+
+local index = 2
+while index <= #runtime.args do
+	local argument = runtime.args[index]
+	if argument == "--average" then
+		average = true
+	elseif argument == "--count" then
+		index += 1
+		count = tonumber(runtime.args[index])
+		if not count or count < 1 or count % 1 ~= 0 then
+			fail("--count needs a whole number above 0, like `--count 100`")
+		end
+	elseif not day and tonumber(argument) then
+		day = tonumber(argument)
+	else
+		fail(`{argument} isn't a day or an option. Try \`embr run {command} 3 --count 100 --average\``)
+	end
+	index += 1
+end
 
 if not day then
 	local now = os.date("!*t", os.time() - 5 * 60 * 60)
@@ -43,8 +64,8 @@ KEYWORD function part2()
 	return nil
 end
 
-day.answer(1, part1())
-day.answer(2, part2())
+day.answer(1, part1)
+day.answer(2, part2)
 ]], "%u+", { KEYWORD = runtime.keyword, DAY = tostring(day) }))
 	print(`Created {main}`)
 
@@ -63,6 +84,18 @@ if not runtime.exists(main) then
 	fail(`{main} doesn't exist. Run \`embr run create {day}\` first`)
 end
 
-if not runtime.run(main, if command == "submit" then { "--submit" } else {}) then
+local options = {}
+if command == "submit" then
+	table.insert(options, "--submit")
+end
+if count then
+	table.insert(options, "--count")
+	table.insert(options, tostring(count))
+end
+if average then
+	table.insert(options, "--average")
+end
+
+if not runtime.run(main, options) then
 	runtime.exit(1)
 end

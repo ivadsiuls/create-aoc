@@ -10,6 +10,10 @@ local runtime = {
 	exit = process.exit,
 }
 
+function runtime.status(text: string)
+	zune.io.stderr:write(text)
+end
+
 function runtime.exists(path: string)
 	return fs.stat(path).kind ~= "none"
 end

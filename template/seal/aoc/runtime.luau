@@ -1,6 +1,7 @@
 const env = require("@std/env")
 const fs = require("@std/fs")
 const http = require("@std/net/http")
+const io = require("@std/io")
 const process = require("@std/process")
 
 const runtime = {
@@ -9,6 +10,7 @@ const runtime = {
 	env = env.vars.all(),
 	read = fs.readfile,
 	write = fs.writefile,
+	status = io.output.ewrite,
 	exit = process.exit,
 }
 

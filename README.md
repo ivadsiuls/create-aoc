@@ -58,20 +58,41 @@ local function part2()
 	return nil
 end
 
-day.answer(1, part1())
-day.answer(2, part2())
+day.answer(1, part1)
+day.answer(2, part2)
 ```
 
 `embr run day 3` prints each answer with how long it took:
 
 ```
 Day 3
-  Part 1  289762200               831.9 μs
-  Part 2  67156852                0.6 μs
-  Total                           832.5 μs
+  Part 1  289762200               831.90 μs
+  Part 2  67156852                612 ns
+  Setup                           2.10 μs
+  Total                           834.61 μs
 ```
 
-Part 1's time starts once `aoc.day` has loaded the input, so parsing counts toward it. Part 2's starts after part 1's answer. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
+Each part's time covers only its function. Code outside `part1` and `part2`, like parsing at the top of the file, shows up as Setup. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
+
+<h2>Benchmarking</h2>
+
+`today`, `day` and `submit` take two options:
+
+- `--count <n>` runs each part `n` times and shows the average time per run
+- `--average` adds a report for each part. Without `--count`, it does 10,000 runs
+
+```bash
+embr run today --average
+embr run day 3 --count 500 --average
+```
+
+The report shows the mean and standard deviation, runs per second, min, median, p95, p99, max and the first run, along with:
+
+- a histogram of run times from the fastest run to p99
+- the average time across the runs in order, so warmup and slowdowns stand out
+- each part's share of the total, and how many times faster one part is than the other
+
+A progress line with the time left shows while slow parts run. If a part returns different answers across runs, the report says so, since that usually means it changes state outside itself. A part passed as a value, like `day.answer(1, part1())`, runs once.
 
 <h2>Development</h2>
 
