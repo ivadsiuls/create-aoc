@@ -295,58 +295,52 @@ function aoc.day(day: number)
 
 	return {
 		input = input,
-		answer = function(part: number, solve: any)
-			local value = solve
-			local times = {}
+		answer = function(part: number, solve: () -> any)
+			setup += os.clock() - started
+
+			local value = nil
+			local times = table.create(count, 0)
 			local unstable = false
+			local loopStarted = os.clock()
+			local nextDraw = loopStarted + 0.25
+			local drawn = false
+			for index = 1, count do
+				local before = os.clock()
+				local result = solve()
+				local after = os.clock()
+				times[index] = after - before
 
-			if type(solve) == "function" then
-				setup += os.clock() - started
-
-				local loopStarted = os.clock()
-				local nextDraw = loopStarted + 0.25
-				local drawn = false
-				for index = 1, count do
-					local before = os.clock()
-					local result = solve()
-					local after = os.clock()
-					times[index] = after - before
-
-					if index == 1 then
-						value = result
-					elseif result ~= value then
-						unstable = true
-					end
-
-					if after > nextDraw then
-						local left = (after - loopStarted) / index * (count - index)
-						runtime.status(
-							`\r\27[2K  Part {part}  {DIM}run {commas(index)} of {commas(count)}, about {duration(left)} left{RESET}`
-						)
-						nextDraw = after + 0.1
-						drawn = true
-					end
+				if index == 1 then
+					value = result
+				elseif result ~= value then
+					unstable = true
 				end
-				if drawn then
-					runtime.status("\r\27[2K")
+
+				if after > nextDraw then
+					local left = (after - loopStarted) / index * (count - index)
+					runtime.status(
+						`\r\27[2K  Part {part}  {DIM}run {commas(index)} of {commas(count)}, about {duration(left)} left{RESET}`
+					)
+					nextDraw = after + 0.1
+					drawn = true
 				end
-			else
-				-- An answer passed as a value can't be run again, so its time is everything since the last answer
-				times[1] = os.clock() - started
+			end
+			if drawn then
+				runtime.status("\r\27[2K")
 			end
 
 			local sum = 0
 			for _, time in times do
 				sum += time
 			end
-			local mean = sum / #times
+			local mean = sum / count
 			total += mean
 
 			row(`Part {part}`, if value == nil then "no answer yet" else tostring(value), mean)
 			if submitting and value ~= nil then
 				print(`          {send(day, part, value)}`)
 			end
-			if value ~= nil and #times > 1 then
+			if value ~= nil then
 				table.insert(runs, {
 					part = part,
 					times = times,
@@ -356,9 +350,7 @@ function aoc.day(day: number)
 			end
 
 			if part == 2 then
-				if setup > 0 then
-					row("Setup", "", setup)
-				end
+				row("Setup", "", setup)
 				row("Total", "", total + setup)
 
 				if average and #runs > 0 then

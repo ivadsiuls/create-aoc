@@ -72,7 +72,7 @@ Day 3
   Total                           834.61 μs
 ```
 
-Each part's time covers only its function. Code outside `part1` and `part2`, like parsing at the top of the file, shows up as Setup. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
+`day.answer` takes the part's function, not its result: `day.answer(1, part1)`, not `part1()`. Each part's time covers only that function. Code outside `part1` and `part2`, like parsing at the top of the file, shows up as Setup. Under `embr run submit` the answers are also sent. Verdicts are saved to `day-03/answers.txt`, so the same answer is never sent twice.
 
 <h2>Benchmarking</h2>
 
@@ -92,7 +92,7 @@ The report shows the mean and standard deviation, runs per second, min, median, 
 - the average time across the runs in order, so warmup and slowdowns stand out
 - each part's share of the total, and how many times faster one part is than the other
 
-A progress line with the time left shows while slow parts run. If a part returns different answers across runs, the report says so, since that usually means it changes state outside itself. A part passed as a value, like `day.answer(1, part1())`, runs once.
+A progress line with the time left shows while slow parts run. If a part returns different answers across runs, the report says so, since that usually means it changes state outside itself.
 
 <h2>Development</h2>
 

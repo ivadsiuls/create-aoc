@@ -30,6 +30,10 @@ while index <= #runtime.args do
 	index += 1
 end
 
+if average and count == 1 then
+	fail("--average needs more than one run. Leave out --count to do 10,000")
+end
+
 if not day then
 	local now = os.date("!*t", os.time() - 5 * 60 * 60)
 	if now.year ~= aoc.year or now.month ~= 12 or now.day > 25 then
